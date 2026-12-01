@@ -45,12 +45,17 @@ def main():
                         normalized.append(row[i]-row[0])
                         normalized.append(row[i+1]-row[1])
                         normalized.append(row[i+2]-row[2])
+                        
+                    biggest = max(abs(r) for r in normalized)
+                    scaled=[]
+                    for i in normalized:
+                        scaled.append(i/biggest)
                     
                     if ord("a") <= key <= ord("z"):
                         label = chr(key).upper()
                         with open("data/landmarks.csv","a",newline="") as f:
                             writer = csv.writer(f)
-                            writer.writerow([label]+normalized)
+                            writer.writerow([label]+scaled)
                                                     
             cv2.putText(frame,"Esc to quit",(10,30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
