@@ -17,6 +17,7 @@ def main():
         min_detection_confidence=0.7,
         min_tracking_confidence=0.5,
     ) as hands:
+        last_saved = ""
         while True:
             success, frame = cap.read()
             if not success:
@@ -56,9 +57,12 @@ def main():
                         with open("data/landmarks.csv","a",newline="") as f:
                             writer = csv.writer(f)
                             writer.writerow([label]+scaled)
-                                                    
+                        last_saved = label
+                                     
             cv2.putText(frame,"Esc to quit",(10,30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
+            cv2.putText(frame,"Last saved: " + last_saved ,(10,70),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
             cv2.imshow("Hand Tracking", frame)
             
             if key == 27:
