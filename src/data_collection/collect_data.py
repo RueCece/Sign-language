@@ -33,18 +33,26 @@ def main():
                     mp_draw.draw_landmarks(
                         frame, hand_landmarks, mp_hands.HAND_CONNECTIONS
                     )
-                    if ord("a") <= key <= ord("z"):
-                        label = chr(key).upper()
-                        with open("data/landmarks.csv","a",newline="") as f:
-                            writer = csv.writer(f)
-                            writer.writerow([label]+row)
+                
                     row=[]
                     for lm in hand_landmarks.landmark:
                         row.append(lm.x)
                         row.append(lm.y)
                         row.append(lm.z)
+                    
+                    normalized=[]
+                    for i in range(0,63,3):
+                        normalized.append(row[i]-row[0])
+                        normalized.append(row[i+1]-row[1])
+                        normalized.append(row[i+2]-row[2])
+                    
+                    if ord("a") <= key <= ord("z"):
+                        label = chr(key).upper()
+                        with open("data/landmarks.csv","a",newline="") as f:
+                            writer = csv.writer(f)
+                            writer.writerow([label]+normalized)
                                                     
-            cv2.putText(frame,"q to quit",(10,30),
+            cv2.putText(frame,"Esc to quit",(10,30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
             cv2.imshow("Hand Tracking", frame)
             
