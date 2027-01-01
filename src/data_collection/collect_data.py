@@ -65,6 +65,8 @@ def main():
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
             cv2.putText(frame,"Last saved: " + last_saved ,(10,70),
                                     cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
+            cv2.putText(frame, last_saved + ": " + str(counts.get(last_saved,0)),(10,110),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255),2)
             cv2.imshow("Hand Tracking", frame)
             
             if key == 27:
