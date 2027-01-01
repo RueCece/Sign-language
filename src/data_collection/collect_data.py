@@ -18,6 +18,7 @@ def main():
         min_tracking_confidence=0.5,
     ) as hands:
         last_saved = ""
+        counts={}
         while True:
             success, frame = cap.read()
             if not success:
@@ -58,6 +59,7 @@ def main():
                             writer = csv.writer(f)
                             writer.writerow([label]+scaled)
                         last_saved = label
+                        counts[label] = counts.get(label,0)+1
                                      
             cv2.putText(frame,"Esc to quit",(10,30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0),2)
